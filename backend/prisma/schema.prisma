@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+  // elimina o comenta la línea "output = ..."
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+
+model usuario {
+  Id_Usuario      Int                @id @map("Id_Usuario")
+  Nombre          String
+  Apellido        String
+  Correo          String
+  Tipo_Usuario    String?
+  Rol             String?
+
+  comentarios     comentario[]       @relation("UsuarioComentarios")
+  proyecto_estados proyecto_estado[] @relation("UsuarioProyectosEstado")
+}
+
+model comentario {
+  Id_Comentario     Int       @id @map("Id_Comentario")
+  Contenido         String
+  Fecha             DateTime
+  Id_Usuario        Int
+  Id_Comentarioista Int
+
+  usuario           usuario   @relation(fields: [Id_Usuario], references: [Id_Usuario], name: "UsuarioComentarios")
+}
+
+model publicaciones {
+  Id_Publicaciones Int      @id @map("Id_Publicaciones")
+  Titulo           String
+  Contenido        String
+  Id_Proyecto      Int
+}
+
+model proyecto_estado {
+  Id_Proyecto     Int       @id @map("Id_Proyecto")
+  Titulo          String
+  Descripcion     String
+  Id_Usuario      Int
+  Costo           Float
+  Tiempo          String
+
+  usuario         usuario   @relation(fields: [Id_Usuario], references: [Id_Usuario], name: "UsuarioProyectosEstado")
+}
+
+model detalle_inversionista {
+  ID                   Int     @id
+  Monto_Disponible      Float
+  Empresa_Independiente String
+}
+
+
+
+model inversionista_proyecto {
+  Id_Inversionista Int     @id
+  Id_Proyecto      Int
+  Aporte           Float
+}
+
+model estado {
+  Id_Estado    Int     @id
+  Descripcion  String
+}
